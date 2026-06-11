@@ -20,27 +20,31 @@ jobs:
             os: ubuntu-latest
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
       - run: cargo build --release --locked --target ${{ matrix.target }}
       - run: |
-          cd target/${{ matrix.target }}/release
-          tar czf granola-${{ matrix.target }}.tar.gz granola
-      - uses: actions/upload-artifact@v4
+          mkdir -p dist
+          cp target/${{ matrix.target }}/release/granola LICENSE README.md dist/
+          tar czf granola-${{ matrix.target }}.tar.gz -C dist granola LICENSE README.md
+      - uses: actions/upload-artifact@v7
         with:
           name: granola-${{ matrix.target }}
-          path: target/${{ matrix.target }}/release/granola-${{ matrix.target }}.tar.gz
+          path: granola-${{ matrix.target }}.tar.gz
 
   release:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           merge-multiple: true
+      - run: shasum -a 256 granola-*.tar.gz > SHA256SUMS
       - uses: softprops/action-gh-release@v2
         with:
-          files: granola-*.tar.gz
+          files: |
+            granola-*.tar.gz
+            SHA256SUMS
           generate_release_notes: true

@@ -6,7 +6,11 @@ Built on the official [Rust MCP SDK (`rmcp`)](https://crates.io/crates/rmcp): st
 
 ## Install
 
-Download a binary from [releases](https://github.com/random1st/granola-cli/releases), or build from source:
+```bash
+brew install random1st/tap/granola-cli
+```
+
+Or download a binary from [releases](https://github.com/random1st/granola-cli/releases), or build from source:
 
 ```bash
 cargo install --git https://github.com/random1st/granola-cli
