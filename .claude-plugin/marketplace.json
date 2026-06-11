@@ -1,0 +1,18 @@
+{
+  "name": "granola-cli",
+  "description": "Granola meeting notes from the terminal and from Claude Code",
+  "owner": {
+    "name": "Roman Voronin",
+    "url": "https://github.com/random1st"
+  },
+  "plugins": [
+    {
+      "name": "granola",
+      "description": "Access Granola meetings, transcripts, and AI notes via the granola CLI (official Granola MCP server, OAuth)",
+      "source": "./plugins/granola",
+      "version": "0.1.0",
+      "category": "productivity",
+      "tags": ["granola", "meetings", "notes", "mcp"]
+    }
+  ]
+}
