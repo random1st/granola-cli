@@ -16,7 +16,7 @@ Or download a binary from [releases](https://github.com/random1st/granola-cli/re
 cargo install --git https://github.com/random1st/granola-cli
 ```
 
-Release binaries for macOS are unsigned — Gatekeeper will block the first run. Clear the quarantine bit (`xattr -d com.apple.quarantine ./granola`) or build from source.
+macOS release binaries are signed and notarized (Developer ID).
 
 ## Usage
 
