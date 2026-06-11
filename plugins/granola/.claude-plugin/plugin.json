@@ -1,7 +1,7 @@
 {
   "name": "granola",
   "description": "Access Granola meetings, transcripts, and AI notes via the granola CLI (official Granola MCP server, OAuth)",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "author": {
     "name": "Roman Voronin",
     "url": "https://github.com/random1st"

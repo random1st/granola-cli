@@ -10,7 +10,7 @@
       "name": "granola",
       "description": "Access Granola meetings, transcripts, and AI notes via the granola CLI (official Granola MCP server, OAuth)",
       "source": "./plugins/granola",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "category": "productivity",
       "tags": ["granola", "meetings", "notes", "mcp"]
     }

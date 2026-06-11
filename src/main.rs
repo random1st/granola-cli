@@ -42,13 +42,9 @@ enum Command {
         meeting_ids: Vec<String>,
     },
     /// Get transcript for a meeting
-    Transcript {
-        meeting_id: String,
-    },
+    Transcript { meeting_id: String },
     /// Query meetings
-    Query {
-        text: String,
-    },
+    Query { text: String },
     /// List meeting folders
     Folders,
     /// Get account info
@@ -120,12 +116,8 @@ async fn run() -> Result<()> {
         }
         Command::Query { text } => {
             let client = mcp::connect().await?;
-            mcp::call_tool_json(
-                &client,
-                "query_granola_meetings",
-                json!({ "query": text }),
-            )
-            .await?;
+            mcp::call_tool_json(&client, "query_granola_meetings", json!({ "query": text }))
+                .await?;
         }
         Command::Folders => {
             let client = mcp::connect().await?;

@@ -50,6 +50,11 @@ impl CredentialStore for FileCredentialStore {
     async fn save(&self, credentials: StoredCredentials) -> std::result::Result<(), AuthError> {
         if let Some(parent) = self.path.parent() {
             fs::create_dir_all(parent).map_err(internal)?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                fs::set_permissions(parent, fs::Permissions::from_mode(0o700)).map_err(internal)?;
+            }
         }
         let data = serde_json::to_string_pretty(&credentials).map_err(internal)?;
         let mut options = fs::OpenOptions::new();
@@ -66,6 +71,12 @@ impl CredentialStore for FileCredentialStore {
                 f.write_all(data.as_bytes())
             })
             .map_err(internal)?;
+        // mode() above only applies on create; fix up pre-existing files
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&self.path, fs::Permissions::from_mode(0o600)).map_err(internal)?;
+        }
         Ok(())
     }
 
@@ -107,7 +118,10 @@ pub async fn login() -> Result<()> {
     eprintln!("If the browser does not open, visit:\n{auth_url}");
     let _ = open::that(&auth_url);
 
-    let (mut stream, _) = listener.accept().await.context("failed to accept connection")?;
+    let (mut stream, _) = listener
+        .accept()
+        .await
+        .context("failed to accept connection")?;
     let (reader, mut writer) = stream.split();
     let mut buf_reader = BufReader::new(reader);
     let mut request_line = String::new();
@@ -160,10 +174,7 @@ pub async fn login() -> Result<()> {
 
 pub async fn logout() -> Result<()> {
     let store = FileCredentialStore::new();
-    store
-        .clear()
-        .await
-        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    store.clear().await.map_err(|e| anyhow::anyhow!("{e}"))?;
     println!("Logged out.");
     Ok(())
 }
